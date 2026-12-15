@@ -1,7 +1,7 @@
 # Trilio for Kubernetes Database Backup Demo
 
-> **⚠️ A STARTING POINT, NOT A TURNKEY PRODUCT**
-> The hooks, manifests, and configurations in this repository were validated in our lab (see [TESTED-ON.md](./TESTED-ON.md)). Every environment is different: **adapt them to your databases and test them in your own environment before using them in production.**
+> **⚠️ DEMO PURPOSES ONLY**
+> This repository is intended for demonstration and evaluation. The hooks, manifests, and configurations have not been validated for production workloads. **Customer validation and testing in your own environment is required before using any of this in production.**
 
 A collection of ready-to-use Kubernetes manifests demonstrating **application-consistent database backups** with [Trilio for Kubernetes](https://trilio.io). Each database shows continuous writes surviving a backup with zero data loss, verified post-restore.
 
@@ -19,7 +19,7 @@ This repo proves it: a **writer Job** inserts numbered rows at 1 row/sec (10,000
 
 ## Databases Covered
 
-| Database | Version | Hook Strategy | PITR Tool | Validated in lab |
+| Database | Version | Hook Strategy | PITR Tool | Production-Ready? |
 |---|---|---|---|---|
 | [PostgreSQL](./postgres/) | 17 | `CHECKPOINT` + `pg_switch_wal()` | WAL-G (WAL segments → S3) | ✅ Yes |
 | [MariaDB](./mariadb/) | 11.4 LTS | `FLUSH TABLES` + `FLUSH BINARY LOGS` | WAL-G (binary logs → S3) | ✅ Yes |
